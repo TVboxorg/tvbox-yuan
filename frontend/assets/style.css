@@ -30,3 +30,11 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #c4dde2;bord
 .card.copycard{cursor:pointer}.card.copycard:hover{border-color:#0b7d8c;box-shadow:0 4px 16px rgba(11,59,70,.08)}
 .btn.copybtn{flex:1;padding:13px 18px;font-weight:700;font-size:15px;text-align:center}
 .actions .btn.ghost{padding:13px 18px}
+
+/* topfix: auto-ad placeholder must not stretch header/hero; collapse only unfilled */
+.top{height:60px;padding-top:0;padding-bottom:0;overflow:hidden;flex:none}
+.logo,.top nav{flex:none}
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+body>div:has(>ins.adsbygoogle[data-ad-status="unfilled"]),.top>div:has(>ins.adsbygoogle[data-ad-status="unfilled"]),.hero>div:has(>ins.adsbygoogle[data-ad-status="unfilled"]){height:0!important;min-height:0!important;overflow:hidden}
+
+@media(max-width:700px){.top{height:auto;min-height:52px;overflow:visible}}

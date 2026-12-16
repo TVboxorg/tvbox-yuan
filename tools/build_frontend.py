@@ -40,7 +40,7 @@ def head(cfg, path, title=None, desc=None):
 <meta property="og:description" content="{desc or cfg['desc']}"><meta property="og:url" content="{DOMAIN}/{cfg['dir']}{path}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261216c">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"{cfg['title']}","url":"{DOMAIN}/{cfg['dir']}"}}</script>
 </head>"""
 
