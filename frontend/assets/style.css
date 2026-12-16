@@ -26,3 +26,7 @@ form.card{max-width:480px;margin:24px auto}label{display:block;margin:12px 0 4px
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid #c4dde2;border-radius:10px;font-size:15px;background:#fff}
 .msg{margin-top:12px;font-size:14px}
 @media(max-width:640px){.top{padding:12px 16px}.hero h1{font-size:26px}.grid{grid-template-columns:1fr}main{padding:20px 14px 40px}}
+
+.card.copycard{cursor:pointer}.card.copycard:hover{border-color:#0b7d8c;box-shadow:0 4px 16px rgba(11,59,70,.08)}
+.btn.copybtn{flex:1;padding:13px 18px;font-weight:700;font-size:15px;text-align:center}
+.actions .btn.ghost{padding:13px 18px}
