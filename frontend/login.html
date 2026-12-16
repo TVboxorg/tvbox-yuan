@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 | TVBox 开源直播源目录</title>
+<meta name="description" content="精选权利清晰的开源直播源：iptv-org 免费频道列表等，每日健康检查，订阅地址一键复制到 TVBox。">
+<link rel="canonical" href="https://yuan.tvbox.org/login.html">
+<link rel="alternate" hreflang="zh-CN" href="https://yuan.tvbox.org/login.html">
+<link rel="alternate" hreflang="en" href="https://yuan.tvbox.org/en/login.html">
+<link rel="alternate" hreflang="zh-TW" href="https://yuan.tvbox.org/tw/login.html">
+<link rel="alternate" hreflang="x-default" href="https://yuan.tvbox.org/login.html">
+<meta property="og:type" content="website"><meta property="og:title" content="登录 | TVBox 开源直播源目录">
+<meta property="og:description" content="精选权利清晰的开源直播源：iptv-org 免费频道列表等，每日健康检查，订阅地址一键复制到 TVBox。"><meta property="og:url" content="https://yuan.tvbox.org/login.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TVBox 开源直播源目录 - 合规免费频道订阅与健康监测","url":"https://yuan.tvbox.org/"}</script>
+</head><body>
+<header class="top"><a class="logo" href="/">TVBox <span>直播源</span></a>
+<nav><a href="/">目录</a><a href="https://app.tvbox.org/">开源应用</a>
+<a href="https://www.tvbox.org/">社区论坛</a><a href="/create_source.html">提交直播源</a>
+<a href="/login.html">登录</a><a href="/">中文</a><a href="/en/">EN</a><a href="/tw/">繁體</a></nav></header>
+<main><form class="card" id="f"><h1>登录</h1>
+<label>用户名</label><input name="username" required autocomplete="username">
+<label>密码</label><input name="password" type="password" required autocomplete="current-password">
+<div class="actions"><button class="btn">登录</button><a class="btn ghost" href="/register.html">注册</a></div>
+<p class="msg" id="msg"></p></form></main>
+<script>
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
+const r=await fetch('/api/auth/login',{method:'POST',body:new URLSearchParams(fd)});
+const d=await r.json();const m=document.getElementById('msg');
+if(r.ok){localStorage.setItem('token',d.access_token);m.textContent='登录成功，正在跳转…';location.href='/my_sources.html';}
+else m.textContent=d.detail||'登录失败';};
+</script><footer><p>本站只做合规开源直播源的目录与健康监测，不托管、不转播任何频道内容；频道权利归各广播机构所有。</p>
+<p><a href="https://www.tvbox.org/">TVBox.org</a> · <a href="https://app.tvbox.org/">app.tvbox.org</a> · <a href="https://github.com/TVboxorg/tvbox-yuan">GitHub</a></p></footer>
+<script src="/assets/app.js"></script></body></html>
