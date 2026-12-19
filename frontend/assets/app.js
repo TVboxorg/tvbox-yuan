@@ -4,6 +4,48 @@ const T = {
  en:{channels:'channels',checked:'Last check',ms:'Response',ok:'Online',bad:'Error',unknown:'Not checked',copy:'Tap to copy subscription URL',copied:'Copied ✓',detail:'Details',empty:'No matching sources.',source:'Source & licence',health:'Health',format:'Format',back:'Back to directory',sub:'Subscription URL (paste into TVBox / player live-source settings)',official:'Curated',upstream:'Upstream original'},
  tw:{channels:'個頻道',checked:'最近檢查',ms:'回應',ok:'可用',bad:'異常',unknown:'未檢查',copy:'點擊複製訂閱地址',copied:'已複製 ✓',detail:'詳情',empty:'沒有符合的直播源。',source:'來源與授權',health:'健康狀態',format:'格式',back:'回目錄',sub:'訂閱地址（貼上到 TVBox / 播放器的直播源設定）',official:'官方收錄',upstream:'上游原始地址'}
 }[L];
+
+/* sweep4 2026-12-20: source name/desc/category/license i18n (DB stays zh) */
+const SRC_I18N = {
+ en:{cn:['iptv-org China Channels','Free public channels from China, maintained by the iptv-org community and updated daily.'],
+ tw:['iptv-org Taiwan Channels','Free public channels from Taiwan.'],
+ hk:['iptv-org Hong Kong Channels','Free public channels from Hong Kong.'],
+ zho:['iptv-org Chinese-language Channels','Free public Chinese-language channels worldwide.'],
+ index:['iptv-org Global Channels','The full global set of free public channels — the most channels, best filtered to your needs.'],
+ news:['iptv-org News Channels','Free public news channels worldwide.'],
+ sports:['iptv-org Sports Channels','Free public sports channels worldwide.'],
+ movies:['iptv-org Movie Channels','Free public movie channels worldwide.'],
+ music:['iptv-org Music Channels','Free public music channels worldwide.'],
+ documentary:['iptv-org Documentary Channels','Free public documentary channels worldwide.'],
+ kids:['iptv-org Kids Channels','Free public kids channels worldwide.']},
+ tw:{cn:['iptv-org 中國頻道','中國地區免費公開頻道列表，iptv-org 社群維護，每日更新。'],
+ tw:['iptv-org 台灣頻道','台灣地區免費公開頻道列表。'],
+ hk:['iptv-org 香港頻道','香港地區免費公開頻道列表。'],
+ zho:['iptv-org 華語頻道','全球華語免費公開頻道列表。'],
+ index:['iptv-org 全球頻道','全球免費公開頻道全集，頻道數最多，適合按需篩選。'],
+ news:['iptv-org 新聞頻道','全球新聞類免費公開頻道。'],
+ sports:['iptv-org 體育頻道','全球體育類免費公開頻道。'],
+ movies:['iptv-org 電影頻道','全球電影類免費公開頻道。'],
+ music:['iptv-org 音樂頻道','全球音樂類免費公開頻道。'],
+ documentary:['iptv-org 紀錄頻道','全球紀錄類免費公開頻道。'],
+ kids:['iptv-org 少兒頻道','全球少兒類免費公開頻道。']}
+};
+const CAT_I18N = {
+ en:{'地区':'Region','全球':'Global','新闻':'News','体育':'Sports','电影':'Movies','音乐':'Music','纪录':'Documentary','少儿':'Kids'},
+ tw:{'地区':'地區','全球':'全球','新闻':'新聞','体育':'體育','电影':'電影','音乐':'音樂','纪录':'紀錄','少儿':'少兒'}
+};
+const LIC_I18N = {
+ en:'iptv-org open-source collection (Unlicense / public domain); channels are public broadcasts by their respective broadcasters, rights belong to them.',
+ tw:'iptv-org 開源合集（Unlicense / public domain）；頻道為各廣播機構公開直播，權利歸原機構。'
+};
+function loc(x){
+  if(L==='zh') return x;
+  const slug=((x.upstream_url||x.source_url||'').split('/').pop()||'').replace('.m3u','');
+  const t=(SRC_I18N[L]||{})[slug];
+  return {...x, title:t?t[0]:x.title, description:t?t[1]:x.description,
+    category:(CAT_I18N[L]||{})[x.category]||x.category,
+    license:x.license&&x.license.includes('iptv-org')?LIC_I18N[L]:x.license};
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function health(s){
   if(!s.last_check_at) return `<span>${T.unknown}</span>`;
@@ -14,7 +56,7 @@ function health(s){
 async function loadList(){
   const grid = document.getElementById('grid'); if(!grid) return;
   const r = await fetch('/api/sources?page_size=100'); const d = await r.json();
-  const items = (d.items || []).sort((a,b)=>a.id-b.id);
+  const items = (d.items || []).sort((a,b)=>a.id-b.id).map(loc);
   const cats = [...new Set(items.map(x=>x.category).filter(Boolean))];
   const fbox = document.getElementById('filters');
   const render = (q='',cat='')=>{
@@ -29,7 +71,7 @@ async function loadList(){
       <a class="btn ghost" href="source.html?id=${x.id}">${T.detail}</a></div></article>`).join('')
       : `<p class="note">${T.empty}</p>`;
   };
-  if(fbox){ fbox.innerHTML = `<button class="on" data-c="">All</button>`+cats.map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  if(fbox){ fbox.innerHTML = `<button class="on" data-c="">${L==='en'?'All':'全部'}</button>`+cats.map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('');
     fbox.onclick=e=>{ if(e.target.tagName!=='BUTTON')return; fbox.querySelectorAll('button').forEach(b=>b.classList.remove('on')); e.target.classList.add('on'); render(document.getElementById('q').value.trim().toLowerCase(), e.target.dataset.c); }; }
   document.getElementById('q').oninput=e=>render(e.target.value.trim().toLowerCase(), fbox?.querySelector('.on')?.dataset.c||'');
   render();
@@ -39,7 +81,7 @@ async function loadDetail(){
   const id = new URLSearchParams(location.search).get('id');
   const r = await fetch('/api/sources/'+id);
   if(!r.ok){ box.innerHTML = `<p class="note">404</p>`; return; }
-  const x = await r.json();
+  const x = loc(await r.json());
   document.title = x.title + ' | ' + document.title;
   box.innerHTML = `<p class="crumb"><a href="./">${T.back}</a> / ${esc(x.category||'')}</p>
     <h1>${esc(x.title)}</h1><p>${esc(x.description||'')}</p>
