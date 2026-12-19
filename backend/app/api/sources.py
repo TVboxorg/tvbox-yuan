@@ -9,6 +9,19 @@ from ..services.source_service import (
     update_source, delete_source
 )
 from ..api.auth import get_current_user
+from ..utils.mirror import public_source_url, upstream_source_url
+
+
+def _publicize(db, item):
+    """对外输出映射为自有域名订阅地址；DB 保留上游地址供健康监测。"""
+    upstream = upstream_source_url(item.source_url)
+    if upstream:
+        db.expunge(item)  # 脱离 session，避免映射值写回 DB
+        item.upstream_url = upstream
+        item.source_url = public_source_url(upstream)
+    else:
+        item.upstream_url = None
+    return item
 
 router = APIRouter()
 
@@ -59,7 +72,7 @@ async def list_sources(
         if item.user_id:
             user = db.query(User).filter(User.id == item.user_id).first()
             item.username = user.username if user else None
-    
+    items = [_publicize(db, item) for item in items]
     return SourceListResponse(
         total=total,
         page=page,
@@ -77,7 +90,7 @@ async def get_source_detail(source_id: int, db: Session = Depends(get_db)):
     if source.user_id:
         user = db.query(User).filter(User.id == source.user_id).first()
         source.username = user.username if user else None
-    return source
+    return _publicize(db, source)
 
 
 @router.post("", response_model=SourceResponse, status_code=status.HTTP_201_CREATED)
@@ -97,8 +110,7 @@ async def create_new_source(
         if source.user_id:
             user = db.query(User).filter(User.id == source.user_id).first()
             source.username = user.username if user else None
-        
-        return source
+        return _publicize(db, source)
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
@@ -120,8 +132,7 @@ async def update_source_detail(
         if source.user_id:
             user = db.query(User).filter(User.id == source.user_id).first()
             source.username = user.username if user else None
-        
-        return source
+        return _publicize(db, source)
     except PermissionError as e:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(e))
     except ValueError as e:
@@ -157,7 +168,7 @@ async def list_my_sources(
     
     for item in items:
         item.username = current_user.username
-    
+    items = [_publicize(db, item) for item in items]
     return SourceListResponse(
         total=total,
         page=page,

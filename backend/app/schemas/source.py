@@ -56,6 +56,7 @@ class SourceResponse(BaseModel):
     last_response_ms: Optional[int] = None
     last_error: Optional[str] = None
     review_status: str = "approved"
+    upstream_url: Optional[str] = None  # 已镜像源的上游原始地址（归属标注）
     
     class Config:
         from_attributes = True

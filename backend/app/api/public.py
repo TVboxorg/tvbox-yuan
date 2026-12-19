@@ -7,6 +7,7 @@ from ..database import get_db
 from ..models.source import Source, SourceStatus
 from ..utils.parser import parse_m3u, parse_txt, parse_json
 from ..services.source_service import get_source
+from ..utils.mirror import public_source_url, upstream_source_url
 
 router = APIRouter()
 
@@ -28,14 +29,14 @@ async def get_public_sources(
         m3u_content = "#EXTM3U\n"
         for source in sources:
             m3u_content += f"#EXTINF:-1,{source.title}\n"
-            m3u_content += f"{source.source_url}\n"
+            m3u_content += f"{public_source_url(source.source_url)}\n"
         return PlainTextResponse(content=m3u_content, media_type="application/vnd.apple.mpegurl")
     
     elif format == "txt":
         # 转换为 TXT 格式
         txt_content = ""
         for source in sources:
-            txt_content += f"{source.title},{source.source_url}\n"
+            txt_content += f"{source.title},{public_source_url(source.source_url)}\n"
         return PlainTextResponse(content=txt_content, media_type="text/plain")
     
     elif format == "json":
@@ -43,7 +44,7 @@ async def get_public_sources(
         json_data = {
             "sites": [
                 {
-                    "key": source.source_url,
+                    "key": public_source_url(source.source_url),
                     "name": source.title,
                     "type": source.source_type
                 }
@@ -59,7 +60,7 @@ async def get_public_sources(
                 "id": source.id,
                 "title": source.title,
                 "description": source.description,
-                "url": source.source_url,
+                "url": public_source_url(source.source_url),
                 "type": source.source_type,
                 "category": source.category,
                 "speed_score": float(source.speed_score) if source.speed_score else 0,
@@ -68,7 +69,8 @@ async def get_public_sources(
                 "channel_count": source.channel_count,
                 "last_response_ms": source.last_response_ms,
                 "last_check_at": source.last_check_at.isoformat() if source.last_check_at else None,
-                "last_error": source.last_error
+                "last_error": source.last_error,
+                "upstream_url": upstream_source_url(source.source_url)
             }
             for source in sources
         ]
@@ -91,20 +93,20 @@ async def get_official_sources(
         m3u_content = "#EXTM3U\n"
         for source in sources:
             m3u_content += f"#EXTINF:-1,{source.title}\n"
-            m3u_content += f"{source.source_url}\n"
+            m3u_content += f"{public_source_url(source.source_url)}\n"
         return PlainTextResponse(content=m3u_content, media_type="application/vnd.apple.mpegurl")
     
     elif format == "txt":
         txt_content = ""
         for source in sources:
-            txt_content += f"{source.title},{source.source_url}\n"
+            txt_content += f"{source.title},{public_source_url(source.source_url)}\n"
         return PlainTextResponse(content=txt_content, media_type="text/plain")
     
     elif format == "json":
         json_data = {
             "sites": [
                 {
-                    "key": source.source_url,
+                    "key": public_source_url(source.source_url),
                     "name": source.title,
                     "type": source.source_type,
                     "speed_score": float(source.speed_score) if source.speed_score else 0
@@ -120,7 +122,7 @@ async def get_official_sources(
                 "id": source.id,
                 "title": source.title,
                 "description": source.description,
-                "url": source.source_url,
+                "url": public_source_url(source.source_url),
                 "type": source.source_type,
                 "category": source.category,
                 "speed_score": float(source.speed_score) if source.speed_score else 0,
@@ -129,7 +131,8 @@ async def get_official_sources(
                 "channel_count": source.channel_count,
                 "last_response_ms": source.last_response_ms,
                 "last_check_at": source.last_check_at.isoformat() if source.last_check_at else None,
-                "last_error": source.last_error
+                "last_error": source.last_error,
+                "upstream_url": upstream_source_url(source.source_url)
             }
             for source in sources
         ]
@@ -145,10 +148,10 @@ async def get_source_m3u(source_id: int, db: Session = Depends(get_db)):
     
     if source.source_type in ['m3u', 'm3u8']:
         # 直接返回原始内容
-        return PlainTextResponse(content=source.source_url, media_type="application/vnd.apple.mpegurl")
+        return PlainTextResponse(content=public_source_url(source.source_url), media_type="application/vnd.apple.mpegurl")
     else:
         # 转换为 M3U 格式
-        m3u_content = f"#EXTM3U\n#EXTINF:-1,{source.title}\n{source.source_url}\n"
+        m3u_content = f"#EXTM3U\n#EXTINF:-1,{source.title}\n{public_source_url(source.source_url)}\n"
         return PlainTextResponse(content=m3u_content, media_type="application/vnd.apple.mpegurl")
 
 
@@ -161,9 +164,9 @@ async def get_source_txt(source_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="直播源不存在")
     
     if source.source_type == 'txt':
-        return PlainTextResponse(content=source.source_url, media_type="text/plain")
+        return PlainTextResponse(content=public_source_url(source.source_url), media_type="text/plain")
     else:
-        txt_content = f"{source.title},{source.source_url}\n"
+        txt_content = f"{source.title},{public_source_url(source.source_url)}\n"
         return PlainTextResponse(content=txt_content, media_type="text/plain")
 
 
@@ -177,7 +180,7 @@ async def get_source_json(source_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="直播源不存在")
     
     json_data = {
-        "key": source.source_url,
+        "key": public_source_url(source.source_url),
         "name": source.title,
         "type": source.source_type,
         "description": source.description

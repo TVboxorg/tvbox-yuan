@@ -2,7 +2,9 @@
 
 合规开源直播源目录 + 健康监测平台：只收录权利清晰的源（iptv-org 免费频道列表等），
 标注来源与许可，每日检查可达性、响应时间与频道数。用户提交自有源需审核后才公开。
-本站不托管、不转播任何频道内容。
+本站不转播任何频道内容。订阅地址为自有域名（`https://yuan.tvbox.org/m3u/<slug>.m3u`），
+播放列表文本由 `tools/sync_m3u.py` 每日从 iptv-org 上游同步（Unlicense），来源与许可在页面/API 标注，
+上游原始地址见 API 的 `upstream_url` 字段。
 
 线上：https://yuan.tvbox.org/ （中文 / English / 繁體）
 
@@ -18,6 +20,7 @@ cd backend && pip install -r requirements.txt
 python seed_sources.py            # 迁移 + 种子 + 首轮健康检查
 python run.py                     # uvicorn :8000，含每日监测定时任务
 python ../tools/build_frontend.py # 生成前端，同步 frontend/ 到 webroot
+python ../tools/sync_m3u.py /path/to/webroot/m3u  # 同步播放列表，cron 每日跑
 ```
 Nginx：静态文件直出，`/api` 与 `/health` 反代到 127.0.0.1:8000，并封堵
 `backend/`、`database/`、`.env`、`*.md|py|sql|sh` 等路径。
@@ -29,7 +32,10 @@ Nginx：静态文件直出，`/api` 与 `/health` 反代到 127.0.0.1:8000，并
 A compliant open live-source directory with health monitoring: only rights-clear
 playlists (iptv-org free channels and similar), each labelled with source and
 licence and checked daily. User submissions are reviewed before going public.
-We host and rebroadcast nothing.
+We rebroadcast nothing. Subscription URLs are on our own domain
+(`https://yuan.tvbox.org/m3u/<slug>.m3u`); playlist text is synced daily from
+iptv-org upstream by `tools/sync_m3u.py` (Unlicense), with source/licence
+labelled on pages and in the API (`upstream_url`).
 
 Live: https://yuan.tvbox.org/ · API: `/api/sources`, `/api/public/official?format=m3u`, `/api/health`
 Deploy: see the Chinese section above. MIT licence.
