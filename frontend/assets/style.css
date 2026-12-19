@@ -40,3 +40,7 @@ body>div:has(>ins.adsbygoogle[data-ad-status="unfilled"]),.top>div:has(>ins.adsb
 
 /* mobile3 2026-12-19: two-row header, all nav items incl. EN/繁體 on first screen */
 @media(max-width:700px){.top{height:auto;min-height:52px;overflow:visible;padding:8px 14px 6px;gap:2px 10px}.logo{font-size:17px}.top nav{flex:1 1 100%;gap:4px;justify-content:space-between;flex-wrap:nowrap}.top nav a{font-size:13px;padding:5px 0;white-space:nowrap}}
+
+/* unify 2026-12-19 */
+.cross{color:#456;font-size:14px;margin:10px 0}
+@media(max-width:700px){.top nav{flex-wrap:wrap;justify-content:flex-start;gap:2px 12px}}
