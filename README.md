@@ -12,6 +12,7 @@
 - `backend/` FastAPI + SQLAlchemy + MySQL，`seed_sources.py` 做迁移+合规种子+首轮监测
 - `frontend/` 三语静态前端，由 `tools/build_frontend.py` 生成
 - 公开 API：`/api/sources`、`/api/public/official?format=m3u|txt|json`、`/api/health`
+- EPG 节目单：`https://yuan.tvbox.org/epg.xml`（今日节目页 `/epg.html`，覆盖央视与主要卫视，未覆盖频道明示暂无）
 
 ## 部署
 ```bash
@@ -21,6 +22,7 @@ python seed_sources.py            # 迁移 + 种子 + 首轮健康检查
 python run.py                     # uvicorn :8000，含每日监测定时任务
 python ../tools/build_frontend.py # 生成前端，同步 frontend/ 到 webroot
 python ../tools/sync_m3u.py /path/to/webroot/m3u  # 同步播放列表，cron 每日跑
+python ../tools/sync_epg.py /path/to/webroot      # 自抓 EPG 节目单（央视网官方节目表，只留时间+节目名），cron 每日两次
 ```
 Nginx：静态文件直出，`/api` 与 `/health` 反代到 127.0.0.1:8000，并封堵
 `backend/`、`database/`、`.env`、`*.md|py|sql|sh` 等路径。

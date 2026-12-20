@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日节目单 - 央视与卫视 EPG 节目表 | TVBox 直播源</title>
+<meta name="description" content="央视与主要卫视今日节目单，EPG 地址 yuan.tvbox.org/epg.xml 一键复制到 TVBox/播放器；未覆盖频道明示暂无。">
+<link rel="canonical" href="https://yuan.tvbox.org/epg.html">
+<link rel="alternate" hreflang="zh-CN" href="https://yuan.tvbox.org/epg.html">
+<link rel="alternate" hreflang="en" href="https://yuan.tvbox.org/en/epg.html">
+<link rel="alternate" hreflang="zh-TW" href="https://yuan.tvbox.org/tw/epg.html">
+<link rel="alternate" hreflang="x-default" href="https://yuan.tvbox.org/epg.html">
+<meta property="og:type" content="website"><meta property="og:title" content="今日节目单 - 央视与卫视 EPG 节目表 | TVBox 直播源">
+<meta property="og:description" content="央视与主要卫视今日节目单，EPG 地址 yuan.tvbox.org/epg.xml 一键复制到 TVBox/播放器；未覆盖频道明示暂无。"><meta property="og:url" content="https://yuan.tvbox.org/epg.html">
+<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=20261221c">
+</head><body>
+<header class="top"><a class="logo" href="/">TVBox <span>直播源</span></a>
+<nav><a href="https://www.tvbox.org/">首页</a><a href="https://app.tvbox.org/">应用</a><a class="on" aria-current="page" href="/">直播源</a><a href="https://www.tvbox.org/portal.php">点播接口</a><a href="https://www.tvbox.org/forum.php">社区</a></nav><div class="top-actions"><a href="/create_source.html">提交直播源</a><a href="/login.html">登录</a><a data-lang="zh" href="/epg.html">中文</a><a data-lang="en" href="/en/epg.html">EN</a><a data-lang="tw" href="/tw/epg.html">繁體</a></div></header>
+<main><section class="hero"><h1>今日节目单</h1><p>节目单来自央视网官方节目表，只保留时间与节目名，每日两次更新。把 EPG 地址填到 TVBox / 播放器的节目单（EPG）设置，直播列表就能显示正在播什么。</p>
+<div class="epg-bar"><button id="epg-copy" class="btn primary" type="button">点击复制 EPG 地址</button>
+<code>https://yuan.tvbox.org/epg.xml</code>
+<span class="shortrow"><img class="qr" src="https://www.tvbox.org/assets/qr/2012.svg" alt="QR 2012" width="72" height="72" loading="lazy"><span>电视上填短地址<br><strong>tvbox.org/go/2012</strong><br>或手机扫码</span></span></div>
+<p class="note" id="epg-cov"></p></section>
+<section class="epg-grid" id="epg-grid"></section>
+<p class="note">来源与下架：节目时间与名称来自各电视台官方节目表（央视网 tv.cctv.com），频道映射经 iptv-org/epg（Unlicense）整理；节目如有变动以电视台播出为准。权利方如需更正或下架，请联系 zl@nlaw.org，我们会及时处理。</p></main>
+<footer><p>本站只做合规开源直播源的目录与健康监测，不托管、不转播任何频道内容；频道权利归各广播机构所有。</p>
+<p><a href="https://www.tvbox.org/">TVBox.org</a> · <a href="https://app.tvbox.org/">app.tvbox.org</a> · <a href="https://github.com/TVboxorg/tvbox-yuan">GitHub</a></p></footer>
+<script src="/assets/epg.js?v=20261221b"></script><script>/* tvb lang inherit 2026-12-20: choice in .tvbox.org cookie, nav links follow; no auto-redirect */
+(function(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)document.cookie='tvb_lang='+a.getAttribute('data-lang')+'; domain=.tvbox.org; path=/; max-age=31536000; SameSite=Lax';});
+var m=document.cookie.match(/(?:^|; )tvb_lang=(zh|en|tw)/);if(!m)return;var p=m[1]==='zh'?'':'/'+m[1];
+document.querySelectorAll('header.top nav a').forEach(function(a){try{var u=new URL(a.href);
+if(u.hostname==='app.tvbox.org'||u.hostname==='yuan.tvbox.org'){var path=u.pathname.replace(/^\/(en|tw)(\/|$)/,'/');u.pathname=p+(path==='/'?'/':path);a.href=u.href;}
+else if(u.hostname==='www.tvbox.org'&&/^\/(en|tw)?\/?$/.test(u.pathname)){a.href='https://www.tvbox.org'+p+'/';}}catch(e){}});})();
+</script>
+</body></html></body></html>

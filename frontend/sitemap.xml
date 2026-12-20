@@ -36,4 +36,7 @@
 <url><loc>https://yuan.tvbox.org/source.html?id=31</loc></url>
 <url><loc>https://yuan.tvbox.org/en/source.html?id=31</loc></url>
 <url><loc>https://yuan.tvbox.org/tw/source.html?id=31</loc></url>
+  <url><loc>https://yuan.tvbox.org/epg.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://yuan.tvbox.org/en/epg.html</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://yuan.tvbox.org/tw/epg.html</loc><changefreq>daily</changefreq></url>
 </urlset>

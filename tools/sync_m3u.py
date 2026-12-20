@@ -47,6 +47,10 @@ def sync_one(slug: str, url: str, dest_dir: str) -> str:
     data = fetch(url)
     if not data.lstrip().startswith(b"#EXTM3U"):
         raise ValueError("missing #EXTM3U header")
+    # 指向自有域名 EPG，播放器自动匹配节目单（覆盖央视/主要卫视）
+    first, _, rest = data.partition(b"\n")
+    if b"x-tvg-url" not in first:
+        data = first.rstrip(b"\r") + b' x-tvg-url="https://yuan.tvbox.org/epg.xml"\n' + rest
     count = channel_count(data)
     if count < MIN_CHANNELS:
         raise ValueError(f"channel count too low: {count}")

@@ -1,8 +1,8 @@
 const L = document.documentElement.lang.startsWith('en') ? 'en' : (document.documentElement.lang.startsWith('zh-TW') ? 'tw' : 'zh');
 const T = {
- zh:{channels:'个频道',checked:'最近检查',ms:'响应',ok:'可用',bad:'异常',unknown:'未检查',copy:'点击复制订阅地址',copied:'已复制 ✓',detail:'详情',empty:'没有匹配的直播源。',source:'来源与许可',health:'健康状态',format:'格式',back:'回目录',sub:'订阅地址（粘贴到 TVBox / 播放器的直播源设置）',official:'官方收录',upstream:'上游原始地址',short:'电视上填短地址',scan:'或手机扫码',toolbox:'整理自己的列表：m3u 工具箱'},
- en:{channels:'channels',checked:'Last check',ms:'Response',ok:'Online',bad:'Error',unknown:'Not checked',copy:'Tap to copy subscription URL',copied:'Copied ✓',detail:'Details',empty:'No matching sources.',source:'Source & licence',health:'Health',format:'Format',back:'Back to directory',sub:'Subscription URL (paste into TVBox / player live-source settings)',official:'Curated',upstream:'Upstream original',short:'On TV, type the short URL',scan:'or scan with your phone',toolbox:'Tidy your own playlist: m3u toolbox'},
- tw:{channels:'個頻道',checked:'最近檢查',ms:'回應',ok:'可用',bad:'異常',unknown:'未檢查',copy:'點擊複製訂閱地址',copied:'已複製 ✓',detail:'詳情',empty:'沒有符合的直播源。',source:'來源與授權',health:'健康狀態',format:'格式',back:'回目錄',sub:'訂閱地址（貼上到 TVBox / 播放器的直播源設定）',official:'官方收錄',upstream:'上游原始地址',short:'電視上填短地址',scan:'或手機掃碼',toolbox:'整理自己的清單：m3u 工具箱'}
+ zh:{channels:'个频道',checked:'最近检查',ms:'响应',ok:'可用',bad:'异常',unknown:'未检查',copy:'点击复制订阅地址',copied:'已复制 ✓',detail:'详情',empty:'没有匹配的直播源。',source:'来源与许可',health:'健康状态',format:'格式',back:'回目录',sub:'订阅地址（粘贴到 TVBox / 播放器的直播源设置）',official:'官方收录',upstream:'上游原始地址',short:'电视上填短地址',scan:'或手机扫码',toolbox:'整理自己的列表：m3u 工具箱',epg:'今日节目单',epgcopy:'复制 EPG 地址'},
+ en:{channels:'channels',checked:'Last check',ms:'Response',ok:'Online',bad:'Error',unknown:'Not checked',copy:'Tap to copy subscription URL',copied:'Copied ✓',detail:'Details',empty:'No matching sources.',source:'Source & licence',health:'Health',format:'Format',back:'Back to directory',sub:'Subscription URL (paste into TVBox / player live-source settings)',official:'Curated',upstream:'Upstream original',short:'On TV, type the short URL',scan:'or scan with your phone',toolbox:'Tidy your own playlist: m3u toolbox',epg:"Today's TV guide",epgcopy:'Copy EPG URL'},
+ tw:{channels:'個頻道',checked:'最近檢查',ms:'回應',ok:'可用',bad:'異常',unknown:'未檢查',copy:'點擊複製訂閱地址',copied:'已複製 ✓',detail:'詳情',empty:'沒有符合的直播源。',source:'來源與授權',health:'健康狀態',format:'格式',back:'回目錄',sub:'訂閱地址（貼上到 TVBox / 播放器的直播源設定）',official:'官方收錄',upstream:'上游原始地址',short:'電視上填短地址',scan:'或手機掃碼',toolbox:'整理自己的清單：m3u 工具箱',epg:'今日節目單',epgcopy:'複製 EPG 地址'}
 }[L];
 
 /* sweep4 2026-12-20: source name/desc/category/license i18n (DB stays zh) */
@@ -95,6 +95,7 @@ async function loadDetail(){
     <div class="actions"><button class="btn" onclick="copyUrl(this,'${esc(x.source_url)}')">${T.copy}</button>
     ${x.homepage?`<a class="btn ghost" href="${esc(x.homepage)}" rel="noopener">${T.source}</a>`:''}</div>
     ${shortBlock(x)}
+    <p class="note"><a href="epg.html">${T.epg}</a> · <a href="#" onclick="copyUrl(this,'https://yuan.tvbox.org/epg.xml');return false">${T.epgcopy}</a> · tvbox.org/go/2012</p>
     <p class="note"><a href="https://www.tvbox.org/toolbox/${L==='zh'?'':L+'/'}">${T.toolbox}</a></p>
     <h2>${T.health}</h2><div class="meta">${health(x)}</div>
     ${x.last_error?`<p class="note">${esc(x.last_error)}</p>`:''}
