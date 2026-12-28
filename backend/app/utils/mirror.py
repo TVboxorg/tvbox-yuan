@@ -2,8 +2,9 @@
 
 DB 中 source_url 保留上游原始地址（健康监测查上游）；
 对外输出（页面/API/复制按钮）映射为 yuan.tvbox.org/m3u/<slug>.m3u，
-该目录由 tools/sync_m3u.py 每日同步 iptv-org 播放列表文本（Unlicense）。
-来源与许可标注仍保留 iptv-org 出处。
+该目录由 tools/sync_m3u.py 每日同步各上游播放列表文本（iptv-org Unlicense、
+TDTChannels Apache-2.0、OpenIPTVItaly MIT、json-teles Unlicense），官方新闻合集由本站精选官方公开流组包。
+来源与许可标注仍保留各上游出处。
 """
 
 MIRROR_BASE = "https://yuan.tvbox.org/m3u"
@@ -21,6 +22,10 @@ UPSTREAM_TO_SLUG = {
     "https://iptv-org.github.io/iptv/categories/music.m3u": "music",
     "https://iptv-org.github.io/iptv/categories/documentary.m3u": "documentary",
     "https://iptv-org.github.io/iptv/categories/kids.m3u": "kids",
+    # 2026-12-28 扩充（许可实证：Apache-2.0 / MIT / Unlicense）
+    "https://www.tdtchannels.com/lists/tv.m3u8": "tdt",
+    "https://raw.githubusercontent.com/xN1ckuz/OpenIPTVItaly/main/OpenIPTVItaly.m3u": "italy",
+    "https://raw.githubusercontent.com/Alplox/json-teles/main/channels.m3u": "teles",
 }
 
 
