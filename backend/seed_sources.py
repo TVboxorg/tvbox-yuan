@@ -17,8 +17,8 @@ LIC = "iptv-org 开源合集（Unlicense / public domain）；频道为各广播
 HOME = "https://github.com/iptv-org/iptv"
 SEED = [
  ("iptv-org 中国频道", "中国地区免费公开频道列表，iptv-org 社区维护，每日更新。", "https://iptv-org.github.io/iptv/countries/cn.m3u", "地区"),
- ("iptv-org 台湾频道", "台湾地区免费公开频道列表。", "https://iptv-org.github.io/iptv/countries/tw.m3u", "地区"),
- ("iptv-org 香港频道", "香港地区免费公开频道列表。", "https://iptv-org.github.io/iptv/countries/hk.m3u", "地区"),
+ ("iptv-org 中国台湾频道", "中国台湾地区免费公开频道列表。", "https://iptv-org.github.io/iptv/countries/tw.m3u", "地区"),
+ ("iptv-org 中国香港频道", "中国香港地区免费公开频道列表。", "https://iptv-org.github.io/iptv/countries/hk.m3u", "地区"),
  ("iptv-org 华语频道", "全球华语免费公开频道列表。", "https://iptv-org.github.io/iptv/languages/zho.m3u", "地区"),
  ("iptv-org 全球频道", "全球免费公开频道全集，频道数最多，适合按需筛选。", "https://iptv-org.github.io/iptv/index.m3u", "全球"),
  ("iptv-org 新闻频道", "全球新闻类免费公开频道。", "https://iptv-org.github.io/iptv/categories/news.m3u", "新闻"),

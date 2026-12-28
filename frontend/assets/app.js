@@ -8,8 +8,8 @@ const T = {
 /* sweep4 2026-12-20: source name/desc/category/license i18n (DB stays zh) */
 const SRC_I18N = {
  en:{cn:['iptv-org China Channels','Free public channels from China, maintained by the iptv-org community and updated daily.'],
- tw:['iptv-org Taiwan Channels','Free public channels from Taiwan.'],
- hk:['iptv-org Hong Kong Channels','Free public channels from Hong Kong.'],
+ tw:['iptv-org Taiwan, China Channels','Free public channels from Taiwan, China.'],
+ hk:['iptv-org Hong Kong, China Channels','Free public channels from Hong Kong, China.'],
  zho:['iptv-org Chinese-language Channels','Free public Chinese-language channels worldwide.'],
  index:['iptv-org Global Channels','The full global set of free public channels — the most channels, best filtered to your needs.'],
  news:['iptv-org News Channels','Free public news channels worldwide.'],
@@ -23,8 +23,8 @@ const SRC_I18N = {
  italy:['OpenIPTVItaly Italy Channels','Curated free public channels from Italy, maintained by OpenIPTVItaly; only publicly and legally accessible streams. Some channels are Italy-only.','OpenIPTVItaly open playlist (MIT); channels are public broadcasts by their broadcasters, rights belong to them.'],
  teles:['json-teles Spanish Channels','Spanish-language and international free public channels, maintained by json-teles; public access, no paid channels, official site required.','json-teles open playlist (Unlicense / public domain); channels are public broadcasts by their broadcasters, rights belong to them.']},
  tw:{cn:['iptv-org 中國頻道','中國地區免費公開頻道列表，iptv-org 社群維護，每日更新。'],
- tw:['iptv-org 台灣頻道','台灣地區免費公開頻道列表。'],
- hk:['iptv-org 香港頻道','香港地區免費公開頻道列表。'],
+ tw:['iptv-org 中國台灣頻道','中國台灣地區免費公開頻道列表。'],
+ hk:['iptv-org 中國香港頻道','中國香港地區免費公開頻道列表。'],
  zho:['iptv-org 華語頻道','全球華語免費公開頻道列表。'],
  index:['iptv-org 全球頻道','全球免費公開頻道全集，頻道數最多，適合按需篩選。'],
  news:['iptv-org 新聞頻道','全球新聞類免費公開頻道。'],
